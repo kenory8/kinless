@@ -78,6 +78,13 @@ nav a{text-decoration:none}section{scroll-margin-top:52px}
 .большой{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .лента-кадров{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px}.лента-кадров figure{flex:0 0 min(640px,86%);scroll-snap-align:start;min-width:0}
 figure img{border-radius:10px;width:100%}
+.карта-окно{overflow:auto;border-radius:10px;border:1px solid var(--край);-webkit-overflow-scrolling:touch}
+.карта-холст{position:relative;min-width:780px}.карта-холст img{width:100%;aspect-ratio:1180/1096}
+.карта-холст button{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #5a2d12;background:#fdf3dc;color:#3a1e0c;font:600 14px L,serif;cursor:pointer;padding:0}
+.карта-холст button.дом{background:#c52a20;color:#fff}.карта-холст button[aria-pressed=true]{background:var(--огонь);color:#1a120a;outline:3px solid #fff}
+.карта-место{display:flex;gap:14px;align-items:center;min-height:104px;background:var(--лист);border:1px solid var(--край);border-radius:10px;padding:10px 14px;margin:10px 0}
+.карта-место img{width:150px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;flex:none}
+@media(max-width:560px){.карта-место{position:sticky;bottom:8px;z-index:4;order:2}.карта-место img{width:110px}#карта{display:flex;flex-direction:column}}
 details{margin-top:10px}summary{cursor:pointer;color:var(--огонь);font-size:15px}details ul{padding-left:18px;margin-top:8px;font-size:15px}
 footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо);font-size:14px}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
@@ -93,10 +100,11 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
     <a class="кнопка главная" href="#новости">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
   </div>
 </header>
-<nav><a href="#мир">Мир</a><a href="#механики">Механики</a><a href="#год">Времена года</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
+<nav><a href="#мир">Мир</a><a href="#карта">Карта</a><a href="#механики">Механики</a><a href="#год">Времена года</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
 <main>
 <section id="сейчас"><h2>Где мы сейчас</h2><p class="тихо" id="сборка"></p><div class="число" id="число"></div><div class="полоса" id="полоса" role="img"></div><div class="легенда" id="легенда"></div><p class="тихо" id="пояснение"></p><div class="ряд" id="этапы"></div></section>
 <section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
+<section id="карта"><h2>Карта деревни</h2><p class="тихо" id="карта-пояснение"></p><p class="тихо">Нажмите на номер. На телефоне карту можно двигать пальцем и увеличивать щипком.</p><div class="карта-место" id="место" aria-live="polite">Выберите номер на карте.</div><div class="карта-окно"><div class="карта-холст" id="холст"></div></div></section>
 <section id="механики"><h2>Что есть в игре</h2><p class="тихо">Нажмите «Подробнее». «Уже в игре»: есть в сборке. «Проверяем»: сделано или делается, в сборку игрока ещё не вошло.</p><div id="карты"></div><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре пока первые ступени.</p></section>
 <section id="год"><h2>Одна площадь, четыре поры</h2><div class="кнопки-года" id="года"></div><img class="большой" id="годкадр" alt=""></section>
 <section><h2>Атмосфера</h2><p class="тихо">Листайте вбок.</p><div class="лента-кадров" id="атмосфера"></div></section>
@@ -130,6 +138,11 @@ for(const п of Д.былоСтало){const ш=э('div','шторка'),а=ка
   const r=э('input');r.type='range';r.min=0;r.max=100;r.value=50;r.setAttribute('aria-label','Было и стало: '+п.подпись);r.oninput=()=>ш.style.setProperty('--где',r.value+'%');
   в(ш,а,б,э('div','черта'),л,пр,r);в(по('шторки'),в(э('figure'),ш,э('figcaption','тихо',п.подпись)))}
 по('вступ').textContent=Д.мирВступление;
+по('карта-пояснение').textContent=Д.карта.пояснение;
+по('холст').append(кадр(Д.карта.картинка,'План деревни: река, площадь, дворы, поля, замок и лес'));
+for(const т of Д.карта.места)for(const [x,y] of т.где){const b=э('button',т.номер===1?'дом':'',String(т.номер));b.type='button';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',т.имя);b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{по('холст').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const м=по('место');м.textContent='';if(т.кадр)м.append(кадр(т.кадр,т.имя));м.append(в(э('div'),э('h3',null,т.номер+'. '+т.имя),э('p',null,т.текст)))};по('холст').append(b)}
+requestAnimationFrame(()=>{const х=по('холст'),о=х.parentNode;о.scrollLeft=х.offsetWidth*.47-о.clientWidth/2});
 for(const м of Д.мир)в(по('миры'),в(э('div','мир'),кадр(м.картинка,м.заголовок),в(э('div'),э('h3',null,м.заголовок),...м.текст.map(t=>э('p',null,t)))));
 let группа,ряд;
 for(const x of Д.механики){

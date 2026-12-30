@@ -71,6 +71,7 @@ nav a{text-decoration:none}section{scroll-margin-top:52px}
 .шаги{list-style:none;padding:0;counter-reset:ш;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.шаги li{counter-increment:ш;background:var(--лист);border:1px solid var(--край);border-radius:10px;padding:14px 16px}.шаги li::before{content:counter(ш);font:600 30px/1 C,serif;color:var(--огонь);display:block}
 .над{margin:30px 0 12px}.лестница{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-bottom:10px}.лестница li{border:1px solid var(--край);border-radius:20px;padding:6px 14px;background:var(--лист)}.лестница li:not(:last-child)::after{content:' →';color:var(--огонь)}
 .группа{margin-top:34px}.группа+.ряд{margin-top:12px;align-items:start}
+.рассказ{margin-bottom:34px}.рассказ img{width:100%;border-radius:10px;margin-bottom:12px}.рассказ .пара{display:grid;grid-template-columns:1fr 1fr;gap:10px}.рассказ p{margin-top:10px;font-size:18px}.рассказ h3{font:600 30px/1.2 C,serif}@media(min-width:701px){.рассказ summary{display:none}}
 details{margin-top:10px}summary{cursor:pointer;color:var(--огонь);font-size:15px}details ul{padding-left:18px;margin-top:8px;font-size:15px}
 footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо);font-size:14px}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
@@ -86,10 +87,11 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
     <a class="кнопка главная" href="#новости">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
   </div>
 </header>
-<nav><a href="#мир">Мир</a><a href="#играть">Как играть</a><a href="#игра">Механики</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
+<nav><a href="#мир">Мир</a><a href="#истории">Истории</a><a href="#играть">Как играть</a><a href="#игра">Механики</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
 <main>
 <section id="сейчас"><h2>Где мы сейчас</h2><p class="тихо" id="сборка"></p><div class="число" id="число"></div><div class="полоса" id="полоса" role="img"></div><div class="легенда" id="легенда"></div><p class="тихо" id="пояснение"></p><div class="ряд" id="этапы"></div></section>
 <section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
+<section id="истории"><h2>Как это играется</h2><div id="рассказы"></div></section>
 <section id="играть"><h2>Один день пекаря</h2><ol class="ряд шаги" id="день"></ol><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре на движке пока первые ступени.</p></section>
 <section id="новости"><h2>Что нового</h2><div id="лента"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Весь дневник с самого начала</a></p></section>
 <section><h2>Было и стало</h2><p class="тихо">Потяните черту.</p><div class="ряд" id="шторки"></div></section>
@@ -123,6 +125,10 @@ for(const п of Д.былоСтало){const ш=э('div','шторка'),а=ка
   в(ш,а,б,э('div','черта'),л,пр,r);в(по('шторки'),в(э('figure'),ш,э('figcaption','тихо',п.подпись)))}
 по('вступ').textContent=Д.мирВступление;
 for(const м of Д.мир)в(по('миры'),в(э('div','мир'),кадр(м.картинка,м.заголовок),в(э('div'),э('h3',null,м.заголовок),...м.текст.map(t=>э('p',null,t)))));
+for(const x of Д.рассказы){const а=э('article','рассказ');а.append(кадр(x.картинка,x.имя),метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст[0]));
+  const d=э('details'),тело=э('div');x.текст.slice(1).forEach(t=>тело.append(э('p',null,t)));
+  (x.ещё||[]).forEach(f=>{const i=кадр(f,x.имя);i.style.marginTop='14px';тело.append(i)});
+  d.open=innerWidth>700;d.append(э('summary',null,'Читать дальше'),тело);а.append(d);по('рассказы').append(а)}
 for(const [з,т] of Д.деньПекаря)в(по('день'),в(э('li'),э('h3',null,з),э('p',null,т)));
 for(const т of Д.ступени)по('ступени').append(э('li',null,т));
 let группа,ряд;

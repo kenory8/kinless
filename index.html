@@ -62,6 +62,16 @@ section{max-width:960px;margin:0 auto;padding:56px 18px 0}
 .шторка input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
 .шторка:focus-within{outline:3px solid var(--текст)}
 .выбор{background:var(--лист);border:1px solid var(--огонь);border-radius:10px;padding:22px}.выбор ol{margin:10px 0 18px 20px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(10px,3vw,30px);flex-wrap:wrap;padding:10px 8px;background:rgba(15,17,22,.94);border-bottom:1px solid var(--край);font-size:15px}
+nav a{text-decoration:none}section{scroll-margin-top:52px}
+.вступ{max-width:720px;font-size:19px}
+.мир{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:34px}.мир img{border-radius:10px;width:100%;aspect-ratio:16/10;object-fit:cover}.мир p{margin-top:10px}
+.мир:nth-child(even) img{order:2}
+@media(max-width:700px){.мир{grid-template-columns:1fr;gap:12px}.мир:nth-child(even) img{order:0}}
+.шаги{list-style:none;padding:0;counter-reset:ш;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.шаги li{counter-increment:ш;background:var(--лист);border:1px solid var(--край);border-radius:10px;padding:14px 16px}.шаги li::before{content:counter(ш);font:600 30px/1 C,serif;color:var(--огонь);display:block}
+.над{margin:30px 0 12px}.лестница{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-bottom:10px}.лестница li{border:1px solid var(--край);border-radius:20px;padding:6px 14px;background:var(--лист)}.лестница li:not(:last-child)::after{content:' →';color:var(--огонь)}
+.группа{margin-top:34px}.группа+.ряд{margin-top:12px;align-items:start}
+details{margin-top:10px}summary{cursor:pointer;color:var(--огонь);font-size:15px}details ul{padding-left:18px;margin-top:8px;font-size:15px}
 footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо);font-size:14px}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
 </style>
@@ -76,11 +86,15 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
     <a class="кнопка главная" href="#новости">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
   </div>
 </header>
+<nav><a href="#мир">Мир</a><a href="#играть">Как играть</a><a href="#игра">Механики</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
 <main>
 <section id="сейчас"><h2>Где мы сейчас</h2><p class="тихо" id="сборка"></p><div class="число" id="число"></div><div class="полоса" id="полоса" role="img"></div><div class="легенда" id="легенда"></div><p class="тихо" id="пояснение"></p><div class="ряд" id="этапы"></div></section>
+<section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
+<section id="играть"><h2>Один день пекаря</h2><ol class="ряд шаги" id="день"></ol><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре на движке пока первые ступени.</p></section>
 <section id="новости"><h2>Что нового</h2><div id="лента"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Весь дневник с самого начала</a></p></section>
 <section><h2>Было и стало</h2><p class="тихо">Потяните черту.</p><div class="ряд" id="шторки"></div></section>
-<section><h2>Что есть в игре</h2><div class="ряд" id="механики"></div></section>
+<section id="игра"><h2>Как устроена игра</h2><p class="тихо">«Уже в игре»: есть в сборке. «Проверяем»: сделано или переносится, в сборку игрока ещё не вошло. Нажмите «Подробнее», чтобы узнать, как это работает.</p><div id="механики"></div></section>
+<section id="планы"><h2>Что добавим</h2><p class="тихо">Замыслы без сроков, они могут меняться.</p><div class="ряд" id="планы-список"></div></section>
 <section><h2>Выбирайте</h2><div class="выбор" id="выбор"></div></section>
 <section id="подписка"><h2>Следить за игрой</h2><p id="кнопки"></p><p class="тихо">«Следить на GitHub» требует бесплатной учётной записи. Лента изменений открывается программой для чтения RSS без регистрации.</p></section>
 </main>
@@ -107,7 +121,17 @@ for(const п of Д.былоСтало){const ш=э('div','шторка'),а=ка
   const л=э('span',null,'Было'),пр=э('span',null,'Стало');л.style.left='8px';пр.style.right='8px';
   const r=э('input');r.type='range';r.min=0;r.max=100;r.value=50;r.setAttribute('aria-label','Было и стало: '+п.подпись);r.oninput=()=>ш.style.setProperty('--где',r.value+'%');
   в(ш,а,б,э('div','черта'),л,пр,r);в(по('шторки'),в(э('figure'),ш,э('figcaption','тихо',п.подпись)))}
-for(const x of Д.механики){const к=э('div','карта');if(x.картинка)к.append(кадр(x.картинка,x.имя));в(по('механики'),в(к,в(э('div'),метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст))))}
+по('вступ').textContent=Д.мирВступление;
+for(const м of Д.мир)в(по('миры'),в(э('div','мир'),кадр(м.картинка,м.заголовок),в(э('div'),э('h3',null,м.заголовок),...м.текст.map(t=>э('p',null,t)))));
+for(const [з,т] of Д.деньПекаря)в(по('день'),в(э('li'),э('h3',null,з),э('p',null,т)));
+for(const т of Д.ступени)по('ступени').append(э('li',null,т));
+let группа,ряд;
+for(const x of Д.механики){
+  if(x.группа!==группа){группа=x.группа;ряд=э('div','ряд');в(по('механики'),э('h3','группа',группа),ряд)}
+  const к=э('div','карта');if(x.картинка)к.append(кадр(x.картинка,x.имя));
+  const u=э('ul');x.как.forEach(t=>u.append(э('li',null,t)));
+  в(ряд,в(к,в(э('div'),метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст),в(э('details'),э('summary',null,'Подробнее'),u))))}
+for(const [з,т] of Д.планы)в(по('планы-список'),в(э('div','карта'),в(э('div'),метка('думаем'),э('h3',null,з),э('p',null,т))));
 const г=Д.голосование, o=э('ol'); г.варианты.forEach(t=>o.append(э('li',null,t)));
 const ссылка=(т,h,кл)=>{const a=э('a','кнопка '+(кл||''),т);a.href=h;return a};
 в(по('выбор'),э('h3',null,г.вопрос),o,ссылка('Проголосовать',г.ссылка,'главная'),э('p','тихо','Нужна бесплатная учётная запись GitHub. Выбор читателей учтём, а решает автор.'));

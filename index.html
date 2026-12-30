@@ -70,7 +70,7 @@ nav a{text-decoration:none}section{scroll-margin-top:52px}
 @media(max-width:700px){.мир{grid-template-columns:1fr;gap:12px}.мир:nth-child(even) img{order:0}}
 .шаги{list-style:none;padding:0;counter-reset:ш;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.шаги li{counter-increment:ш;background:var(--лист);border:1px solid var(--край);border-radius:10px;padding:14px 16px}.шаги li::before{content:counter(ш);font:600 30px/1 C,serif;color:var(--огонь);display:block}
 .над{margin:30px 0 12px}.лестница{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-bottom:10px}.лестница li{border:1px solid var(--край);border-radius:20px;padding:6px 14px;background:var(--лист)}.лестница li:not(:last-child)::after{content:' →';color:var(--огонь)}
-.группа{margin-top:34px}.группа+.ряд{margin-top:12px;align-items:start}
+.группа{margin-top:34px}.группа+.ряд{margin-top:12px;align-items:stretch}.мелкие .карта{display:flex;flex-direction:column}
 .мелкие{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px;align-items:start}
 .мелкие .карта img{aspect-ratio:16/10}.мелкие .карта>div{padding:10px 12px}.мелкие h3{font-size:17px}.мелкие p,.мелкие details ul{font-size:14px}
 @media(max-width:560px){.мелкие{grid-template-columns:1fr 1fr;gap:8px}.мелкие .карта>div{padding:8px 9px}.мелкие details ul{padding-left:14px}}

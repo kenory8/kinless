@@ -1,4 +1,4 @@
-# Kinless
+![Kinless: the hardest road. No telling if it was worth taking.](картинки/шапка.jpg)
 
 *Самый трудный путь. И неизвестно, стоил ли он того.*
 

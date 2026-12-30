@@ -52,7 +52,7 @@ section{max-width:960px;margin:0 auto;padding:56px 18px 0}
 .карта img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .метка{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;margin-bottom:6px;border:1px solid}
 .есть{color:#a8d08d}.проверяем{color:var(--огонь)}.думаем{color:#9bb4d4}
-.запись{margin-bottom:22px}.запись img,.запись video{width:100%;aspect-ratio:16/9;object-fit:cover}.запись>div{padding:14px 18px}
+.запись{align-self:start}.запись img,.запись video{width:100%;aspect-ratio:16/9;object-fit:cover}.запись>div{padding:14px 18px}
 .шторка{position:relative;border-radius:10px;overflow:hidden;margin-bottom:8px;touch-action:pan-y}
 .шторка img{width:100%}
 .шторка .сверху{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--где,50%)) 0 0)}
@@ -71,10 +71,13 @@ nav a{text-decoration:none}section{scroll-margin-top:52px}
 .шаги{list-style:none;padding:0;counter-reset:ш;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.шаги li{counter-increment:ш;background:var(--лист);border:1px solid var(--край);border-radius:10px;padding:14px 16px}.шаги li::before{content:counter(ш);font:600 30px/1 C,serif;color:var(--огонь);display:block}
 .над{margin:30px 0 12px}.лестница{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-bottom:10px}.лестница li{border:1px solid var(--край);border-radius:20px;padding:6px 14px;background:var(--лист)}.лестница li:not(:last-child)::after{content:' →';color:var(--огонь)}
 .группа{margin-top:34px}.группа+.ряд{margin-top:12px;align-items:start}
-.рассказ{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:start;margin:22px 0 38px}.рассказ.без{grid-template-columns:1fr;max-width:640px}
-.рассказ:nth-of-type(even):not(.без) .кадры{order:2}.рассказ:nth-of-type(even):not(.без){grid-template-columns:2fr 3fr}
-.рассказ img{width:100%;border-radius:10px;margin-bottom:10px}.рассказ p{margin-top:10px}.рассказ h3{font:600 30px/1.2 C,serif}.рассказ summary{display:none}
-@media(max-width:700px){.рассказ,.рассказ:nth-of-type(even):not(.без){grid-template-columns:1fr;gap:6px}.рассказ:nth-of-type(even) .кадры{order:0}.рассказ summary{display:list-item}}
+.мелкие{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px;align-items:start}
+.мелкие .карта img{aspect-ratio:16/10}.мелкие .карта>div{padding:10px 12px}.мелкие h3{font-size:17px}.мелкие p,.мелкие details ul{font-size:14px}
+@media(max-width:560px){.мелкие{grid-template-columns:1fr 1fr;gap:8px}.мелкие .карта>div{padding:8px 9px}.мелкие details ul{padding-left:14px}}
+.кнопки-года button{font:inherit;color:var(--огонь);cursor:pointer}.кнопки-года button[aria-pressed=true]{background:var(--огонь);color:#1a120a}
+.большой{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.лента-кадров{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px}.лента-кадров figure{flex:0 0 min(640px,86%);scroll-snap-align:start;min-width:0}
+figure img{border-radius:10px;width:100%}
 details{margin-top:10px}summary{cursor:pointer;color:var(--огонь);font-size:15px}details ul{padding-left:18px;margin-top:8px;font-size:15px}
 footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо);font-size:14px}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
@@ -90,14 +93,15 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
     <a class="кнопка главная" href="#новости">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
   </div>
 </header>
-<nav><a href="#мир">Мир</a><a href="#играть">Как играть</a><a href="#истории">Механики</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
+<nav><a href="#мир">Мир</a><a href="#механики">Механики</a><a href="#год">Времена года</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
 <main>
 <section id="сейчас"><h2>Где мы сейчас</h2><p class="тихо" id="сборка"></p><div class="число" id="число"></div><div class="полоса" id="полоса" role="img"></div><div class="легенда" id="легенда"></div><p class="тихо" id="пояснение"></p><div class="ряд" id="этапы"></div></section>
 <section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
-<section id="истории"><h2>Как это играется</h2><p class="тихо">«Уже в игре»: есть в сборке. «Проверяем»: сделано или делается, в сборку игрока ещё не вошло.</p><div id="рассказы"></div></section>
-<section id="играть"><h2>Один день пекаря</h2><ol class="ряд шаги" id="день"></ol><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре на движке пока первые ступени.</p></section>
-<section id="новости"><h2>Что нового</h2><div id="лента"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Весь дневник с самого начала</a></p></section>
-<section><h2>Было и стало</h2><p class="тихо">Потяните черту.</p><div class="ряд" id="шторки"></div></section>
+<section id="механики"><h2>Что есть в игре</h2><p class="тихо">Нажмите «Подробнее». «Уже в игре»: есть в сборке. «Проверяем»: сделано или делается, в сборку игрока ещё не вошло.</p><div id="карты"></div><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре пока первые ступени.</p></section>
+<section id="год"><h2>Одна площадь, четыре поры</h2><div class="кнопки-года" id="года"></div><img class="большой" id="годкадр" alt=""></section>
+<section><h2>Атмосфера</h2><p class="тихо">Листайте вбок.</p><div class="лента-кадров" id="атмосфера"></div></section>
+<section id="новости"><h2>Что нового</h2><div id="лента" class="ряд"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Весь дневник с самого начала</a></p></section>
+<section><h2>Как менялась игра</h2><div class="ряд" id="путь"></div><p class="тихо">Дома: потяните черту.</p><div class="ряд" id="шторки"></div></section>
 <section id="планы"><h2>Что добавим</h2><p class="тихо">Замыслы без сроков, они могут меняться.</p><div class="ряд" id="планы-список"></div></section>
 <section><h2>Выбирайте</h2><div class="выбор" id="выбор"></div></section>
 <section id="подписка"><h2>Следить за игрой</h2><p id="кнопки"></p><p class="тихо">«Следить на GitHub» требует бесплатной учётной записи. Лента изменений открывается программой для чтения RSS без регистрации.</p></section>
@@ -127,16 +131,15 @@ for(const п of Д.былоСтало){const ш=э('div','шторка'),а=ка
   в(ш,а,б,э('div','черта'),л,пр,r);в(по('шторки'),в(э('figure'),ш,э('figcaption','тихо',п.подпись)))}
 по('вступ').textContent=Д.мирВступление;
 for(const м of Д.мир)в(по('миры'),в(э('div','мир'),кадр(м.картинка,м.заголовок),в(э('div'),э('h3',null,м.заголовок),...м.текст.map(t=>э('p',null,t)))));
-let группа;
-for(const x of Д.рассказы){
-  if(x.группа!==группа){группа=x.группа;по('рассказы').append(э('h3','группа',группа))}
-  const а=э('article','рассказ'+(x.картинка?'':' без')),кадры=э('div','кадры'),слова=э('div');
-  [x.картинка,...(x.ещё||[])].filter(Boolean).forEach(f=>кадры.append(кадр(f,x.имя)));
-  const d=э('details'),тело=э('div');x.текст.slice(1).forEach(t=>тело.append(э('p',null,t)));
-  d.open=innerWidth>700;d.append(э('summary',null,'Читать дальше'),тело);
-  слова.append(метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст[0]),d);
-  if(x.картинка)а.append(кадры);а.append(слова);по('рассказы').append(а)}
-for(const [з,т] of Д.деньПекаря)в(по('день'),в(э('li'),э('h3',null,з),э('p',null,т)));
+let группа,ряд;
+for(const x of Д.механики){
+  if(x.группа!==группа){группа=x.группа;ряд=э('div','мелкие');по('карты').append(э('h3','группа',группа),ряд)}
+  const к=э('div','карта');if(x.картинка)к.append(кадр(x.картинка,x.имя));
+  const u=э('ul');x.как.forEach(t=>u.append(э('li',null,t)));
+  ряд.append(в(к,в(э('div'),метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст),в(э('details'),э('summary',null,'Подробнее'),u))))}
+Д.год.forEach((г,i)=>{const b=э('button','кнопка',г.имя);b.type='button';const показать=()=>{по('годкадр').src=М+г.картинка;по('годкадр').alt=г.имя;[...по('года').children].forEach(c=>c.setAttribute('aria-pressed',c===b))};b.onclick=показать;по('года').append(b);if(!i)показать()});
+for(const x of Д.атмосфера)по('атмосфера').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));
+for(const x of Д.путь)по('путь').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));
 for(const т of Д.ступени)по('ступени').append(э('li',null,т));
 for(const [з,т] of Д.планы)в(по('планы-список'),в(э('div','карта'),в(э('div'),метка('думаем'),э('h3',null,з),э('p',null,т))));
 const г=Д.голосование, o=э('ol'); г.варианты.forEach(t=>o.append(э('li',null,t)));

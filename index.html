@@ -96,6 +96,21 @@ figure img{border-radius:10px;width:100%}
 .карта-холст button svg{width:20px;height:20px;display:block;margin:auto}.карта-холст button.событие{color:#fdf3dc}.карта-холст.события button.событие{display:flex;align-items:center}.карта-холст button.событие[aria-pressed=true]{color:#1a120a}
 details{margin-top:10px}summary{cursor:pointer;color:var(--огонь);font-size:15px}details ul{padding-left:18px;margin-top:8px;font-size:15px}
 footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо);font-size:14px}
+.свежее{font-size:15px;margin:-12px 0 18px;color:var(--тихо);text-shadow:0 1px 6px #000}
+[hidden]{display:none!important}
+.вкладки{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:10px}
+.вкладки button{position:relative;flex:none;font:inherit;background:var(--лист);color:var(--текст);border:1px solid var(--край);border-radius:8px;padding:8px 14px;cursor:pointer}
+.вкладки button small{display:block;font-size:12px;color:var(--тихо)}
+.вкладки button[aria-pressed=true]{border-color:var(--огонь);background:var(--огонь);color:#1a120a}.вкладки button[aria-pressed=true] small{color:#1a120a}
+.точка{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#e0574a}
+.версия{margin-bottom:14px}.версия>img{aspect-ratio:21/9}
+.главное{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px!important}
+.главное li{border-left:2px solid var(--огонь);padding-left:10px}.главное b{display:block;font-weight:600}.главное span{font-size:15px;color:var(--тихо)}
+.ссылки{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.ссылки button{font:inherit;font-size:14px;background:none;border:1px solid var(--край);color:var(--огонь);border-radius:20px;padding:4px 12px;cursor:pointer}
+@media(max-width:560px){.версия>img{aspect-ratio:16/10}.слова p{margin-bottom:18px}}
+@media(max-width:560px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;padding:10px 14px}}
+@media(min-width:860px){.версия{display:grid;grid-template-columns:2fr 3fr}.версия>img{aspect-ratio:auto;height:100%;min-height:300px}.главное{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -106,21 +121,20 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
   <div class="слова">
     <h1><img class="лого" src="медиа/название.webp" alt="Kinless"></h1>
     <p id="фраза"></p>
-    <a class="кнопка главная" href="#новости">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
+    <div id="свежее" class="свежее"></div>
+    <a class="кнопка главная" href="#версии">Что нового</a><a class="кнопка" href="#подписка">Следить</a>
   </div>
 </header>
-<nav><a href="#мир">Мир</a><a href="#колокол">Новое</a><a href="#карта">Карта</a><a href="#механики">Механики</a><a href="#год">Времена года</a><a href="#планы">В планах</a><a href="#новости">Новости</a></nav>
+<nav><a href="#версии">Что нового</a><a href="#мир">Мир</a><a href="#механики">Что можно делать</a><a href="#карта">Карта</a><a href="#планы">Впереди</a><a href="#подписка">Следить</a></nav>
 <main>
-<section id="сейчас"><h2>Где мы сейчас</h2><p class="тихо" id="сборка"></p><div class="число" id="число"></div><div class="полоса" id="полоса" role="img"></div><div class="легенда" id="легенда"></div><p class="тихо" id="пояснение"></p><div class="ряд" id="этапы"></div></section>
+<section id="версии"><h2>Что нового</h2><p class="тихо">Выберите версию и посмотрите, что в ней появилось.</p><div class="вкладки" id="номера"></div><article class="карта версия" id="версия" aria-live="polite"></article><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Дневник разработки с самого начала</a></p></section>
 <section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
+<section id="механики"><h2>Что можно делать</h2><p class="тихо">Выберите раздел. «Подробнее» на карточке расскажет, как это попробовать.</p><div class="вкладки" id="разделы"></div><div id="карты"></div><p class="тихо" id="счёт"></p><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре пока первые ступени.</p></section>
 <section id="карта"><h2>Карта деревни</h2><p class="тихо" id="карта-пояснение"></p><p class="тихо">Нажмите на номер. На телефоне карту можно двигать пальцем и увеличивать щипком.</p><button type="button" class="слой" id="слой" aria-pressed="false">Показать, где что происходит</button><div class="карта-место" id="место" aria-live="polite">Выберите номер на карте.</div><div class="карта-окно"><div class="карта-холст" id="холст"></div></div></section>
-<section id="колокол"><h2 id="кол-заголовок"></h2><p id="кол-вступление"></p><div class="колокол-сетка" id="кол-сетка"></div><ul id="кол-ещё"></ul></section>
-<section id="механики"><h2>Что есть в игре</h2><p class="тихо">Нажмите «Подробнее». «Уже в игре»: есть в сборке 0.04.</p><div id="карты"></div><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре пока первые ступени.</p></section>
 <section id="год"><h2>Одна площадь, четыре поры</h2><div class="кнопки-года" id="года"></div><img class="большой" id="годкадр" alt=""></section>
 <section><h2>Атмосфера</h2><p class="тихо">Листайте вбок.</p><div class="лента-кадров" id="атмосфера"></div></section>
-<section id="новости"><h2>Что нового</h2><div id="лента" class="ряд"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Весь дневник с самого начала</a></p></section>
 <section><h2>Как менялась игра</h2><div class="ряд" id="путь"></div><p class="тихо">Дома: потяните черту.</p><div class="ряд" id="шторки"></div></section>
-<section id="планы"><h2>Что добавим</h2><p class="тихо">Замыслы без сроков, они могут меняться.</p><div class="ряд" id="планы-список"></div></section>
+<section id="планы"><h2>Что впереди</h2><p class="тихо">Замыслы без сроков, они могут меняться.</p><div class="ряд" id="планы-список"></div></section>
 <section><h2>Выбирайте</h2><div class="выбор" id="выбор"></div></section>
 <section id="подписка"><h2>Следить за игрой</h2><p id="кнопки"></p><p class="тихо">«Следить на GitHub» требует бесплатной учётной записи. Лента изменений открывается программой для чтения RSS без регистрации.</p></section>
 </main>
@@ -132,17 +146,23 @@ const э=(т,кл,текст)=>{const e=document.createElement(т);if(кл)e.cla
 const в=(к,...д)=>(к.append(...д),к), по=id=>document.getElementById(id);
 const кадр=(ф,alt)=>{const i=э('img');i.loading='lazy';i.src=М+ф;i.alt=alt;return i};
 const метка=м=>э('span','метка '+м,имена[м]);
-по('фраза').textContent=Д.фраза; по('сборка').textContent='Сборка '+Д.сборка;
-const с=Д.счёт;
-в(по('число'),String(с.проверено),э('small',null,'из '+с.всего+' механик работают'));
-for(const [кл,n] of [['п1',с.проверено],['п2',с.ждут]]){const i=э('i',кл);i.style.width=n/с.всего*100+'%';по('полоса').append(i)}
-по('полоса').setAttribute('aria-label',`Работают ${с.проверено}, дорабатываем ${с.ждут}`);
-for(const [кл,т] of [['п1','проверено '+с.проверено],['п2','дорабатываем '+с.ждут],['','ещё нет '+с.нет]].slice(0,с.нет?3:2)){const b=э('b',кл);if(!кл)b.style.background='var(--край)';в(по('легенда'),в(э('span'),b,т))}
-по('пояснение').textContent=с.пояснение;
-for(const x of Д.этапы){const u=э('ul');x.строки.forEach(t=>u.append(э('li',null,t)));в(по('этапы'),в(э('div','карта'),в(э('div'),э('h3',x.метка,x.заголовок),э('p','тихо',x.когда),u)))}
-for(const н of Д.новости){let m;
-  if(н.ролик){m=э('video');m.muted=m.loop=m.playsInline=true;m.preload='none';m.poster=М+н.картинка;m.src=М+н.ролик;m.controls=true;m.setAttribute('aria-label',н.заголовок)}else m=кадр(н.картинка,н.заголовок);
-  в(по('лента'),в(э('article','запись'),m,в(э('div'),метка(н.метка),э('h3',null,н.заголовок+' · '+н.дата),э('p',null,н.текст))))}
+по('фраза').textContent=Д.фраза;
+const с=Д.счёт, свежая=Д.версии.find(v=>v.вышла), скоро=Д.версии.find(v=>!v.вышла);
+по('счёт').textContent=`Проверено и работает ${с.проверено} из ${с.всего} задуманных механик деревни. ${с.пояснение}`;
+в(по('свежее'),э('span',null,`Свежая версия: ${свежая.номер} «${свежая.имя}», ${свежая.дата}.`),э('span',null,скоро?` Скоро: ${скоро.номер} «${скоро.имя}».`:''));
+// что посетитель уже видел: отмечаем точкой то, что появилось с прошлого захода
+let видел=null;try{видел=JSON.parse(localStorage.getItem('kinless-версии'));localStorage.setItem('kinless-версии',JSON.stringify(Д.версии.map(v=>v.номер+v.вышла)))}catch{}
+function версия(v){по('номера').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.н===v.номер));
+  const о=по('версия');о.textContent='';const т=э('div'),сп=э('ul','главное');
+  for(const [имя,текст] of v.главное)сп.append(в(э('li'),э('b',null,имя),э('span',null,текст)));
+  т.append(метка(v.вышла?'есть':'проверяем'),э('h3',null,v.номер+' «'+v.имя+'»'+(v.дата?' · '+v.дата:'')),э('p',null,v.коротко),сп);
+  if(!v.вышла)т.append(э('p','тихо','Версия ещё собирается, что-то может измениться.'));
+  if(v.карточки.length){const р=э('div','ссылки');р.append(э('span','тихо','Подробнее:'));for(const имя of v.карточки){const b=э('button',null,имя);b.type='button';b.onclick=()=>открыть_карточку(имя);р.append(b)}т.append(р)}
+  if(v.ещё.length){const u=э('ul');v.ещё.forEach(t=>u.append(э('li',null,t)));т.append(в(э('details'),э('summary',null,'Всё остальное в этой версии'),u))}
+  о.append(кадр(v.картинка,v.номер+' «'+v.имя+'»'),т)}
+for(const v of Д.версии){const b=э('button',null,v.номер);b.type='button';b.dataset.н=v.номер;b.append(э('small',null,!v.вышла?'скоро':v===свежая?'свежая':v.имя));
+  if(видел&&!видел.includes(v.номер+v.вышла))b.append(э('i','точка'));b.onclick=()=>версия(v);по('номера').append(b)}
+версия(свежая);
 for(const п of Д.былоСтало){const ш=э('div','шторка'),а=кадр(п.стало,п.подпись+', стало'),б=кадр(п.было,п.подпись+', было');б.className='сверху';
   const л=э('span',null,'Было'),пр=э('span',null,'Стало');л.style.left='8px';пр.style.right='8px';
   const r=э('input');r.type='range';r.min=0;r.max=100;r.value=50;r.setAttribute('aria-label','Было и стало: '+п.подпись);r.oninput=()=>ш.style.setProperty('--где',r.value+'%');
@@ -160,7 +180,8 @@ const ЗНАЧКИ = {
 'Мельница без хозяина':'<path d="M7 2a6 6 0 1 0 .01 0z M7 5.500a2.500 2.500 0 1 1-.01 0z M11 10l11 11v2h-4v-3h-3v-3h-3l-3-3z" fill-rule="evenodd"/>',
 'Человек с дороги':'<path d="M2.500 22.500L18 5l1.500 1.400L4 23z M17 2q6 1 5 7-1 5-6 4-4-1-3-6z M15 5l-2-4 5 2z"/>'
 };
-function открыть_карточку(имя){const к=[...document.querySelectorAll('.мелкие .карта')].find(k=>k.querySelector('h3').textContent===имя);к.querySelector('details').open=true;к.scrollIntoView({block:'center',behavior:'smooth'})}
+function раздел(г){по('разделы').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.г===г));по('карты').querySelectorAll('.мелкие').forEach(р=>р.hidden=р.dataset.г!==г)}
+function открыть_карточку(имя){const к=[...document.querySelectorAll('.мелкие .карта')].find(k=>k.querySelector('h3').textContent===имя);раздел(к.parentNode.dataset.г);к.querySelector('details').open=true;к.scrollIntoView({block:'center',behavior:'smooth'})}
 function выбрать(b){по('холст').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const м=по('место');м.textContent='';м.classList.remove('растёт');return м}
 function метка_на_карте(x,y,класс,знак,имя,show){const b=э('button',класс,знак);b.type='button';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',имя);b.title=имя;b.setAttribute('aria-pressed','false');b.onclick=()=>show(выбрать(b));по('холст').append(b)}
 function твой_дом(м,т){м.classList.add('растёт');const кнопки=э('div','ступени-дома'),окно=э('div');
@@ -169,21 +190,21 @@ function твой_дом(м,т){м.classList.add('растёт');const кноп�
   м.append(э('h3',null,т.номер+'. '+т.имя),э('p',null,'Нажимай по порядку и смотри, как он растёт.'),кнопки,окно)}
 for(const т of Д.карта.места)for(const [x,y] of т.где)метка_на_карте(x,y,т.номер===1?'дом':'',String(т.номер),т.имя,м=>{if(т.номер===1)return твой_дом(м,т);if(т.кадр)м.append(кадр(т.кадр,т.имя));м.append(в(э('div'),э('h3',null,т.номер+'. '+т.имя),э('p',null,т.текст)))});
 for(const с of Д.карта.события)метка_на_карте(с.где[0],с.где[1],'событие','',с.имя,м=>{const x=Д.механики.find(k=>k.имя===с.карточка);if(x.картинка)м.append(кадр(x.картинка,с.имя));
-  const а=э('a',null,'Открыть карточку →');а.href='#карты';а.onclick=e=>{e.preventDefault();открыть_карточку(с.карточка)};
+  const а=э('a',null,'Открыть карточку →');а.href='#механики';а.onclick=e=>{e.preventDefault();открыть_карточку(с.карточка)};
   м.append(в(э('div'),э('h3',null,с.имя),э('p',null,с.текст),а))});
 по('холст').querySelectorAll('button.событие').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ЗНАЧКИ[b.title]+'</svg>');
-по('кол-заголовок').textContent=Д.колокол.заголовок;по('кол-вступление').textContent=Д.колокол.вступление;
-for(const имя of Д.колокол.карточки){const x=Д.механики.find(k=>k.имя===имя),b=э('button');b.type='button';if(x.картинка)b.append(кадр(x.картинка,имя));b.append(э('span',null,имя));b.onclick=()=>открыть_карточку(имя);по('кол-сетка').append(b)}
-for(const т of Д.колокол.ещё)по('кол-ещё').append(э('li',null,т));
 по('слой').onclick=()=>{const b=по('слой'),вкл=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',вкл);b.textContent=вкл?'Убрать значки событий':'Показать, где что происходит';по('холст').classList.toggle('события',вкл)};
 requestAnimationFrame(()=>{const х=по('холст'),о=х.parentNode;о.scrollLeft=х.offsetWidth*.47-о.clientWidth/2});
 for(const м of Д.мир)в(по('миры'),в(э('div','мир'),кадр(м.картинка,м.заголовок),в(э('div'),э('h3',null,м.заголовок),...м.текст.map(t=>э('p',null,t)))));
-let группа,ряд;
+let ряд;
 for(const x of Д.механики){
-  if(x.группа!==группа){группа=x.группа;ряд=э('div','мелкие');по('карты').append(э('h3','группа',группа),ряд)}
+  if(!ряд||x.группа!==ряд.dataset.г){ряд=э('div','мелкие');ряд.dataset.г=x.группа;по('карты').append(ряд);
+    const b=э('button',null,x.группа);b.type='button';b.dataset.г=x.группа;const г=x.группа;b.onclick=()=>раздел(г);по('разделы').append(b)}
   const к=э('div','карта');if(x.картинка)к.append(кадр(x.картинка,x.имя));
   const u=э('ul');x.как.forEach(t=>u.append(э('li',null,t)));
-  ряд.append(в(к,в(э('div'),метка(x.метка),э('h3',null,x.имя),э('p',null,x.текст),в(э('details'),э('summary',null,'Подробнее'),u))))}
+  const м=x.метка!=='есть'?метка(x.метка):свежая.карточки.includes(x.имя)?э('span','метка проверяем','новое в '+свежая.номер):'';
+  ряд.append(в(к,в(э('div'),м,э('h3',null,x.имя),э('p',null,x.текст),в(э('details'),э('summary',null,'Подробнее'),u))))}
+раздел(Д.механики[0].группа);
 Д.год.forEach((г,i)=>{const b=э('button','кнопка',г.имя);b.type='button';const показать=()=>{по('годкадр').src=М+г.картинка;по('годкадр').alt=г.имя;[...по('года').children].forEach(c=>c.setAttribute('aria-pressed',c===b))};b.onclick=показать;по('года').append(b);if(!i)показать()});
 for(const x of Д.атмосфера)по('атмосфера').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));
 for(const x of Д.путь)по('путь').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));

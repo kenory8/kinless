@@ -111,6 +111,7 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
 @media(max-width:560px){.версия>img{aspect-ratio:16/10}.слова p{margin-bottom:18px}}
 @media(max-width:560px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;padding:10px 14px}}
 @media(min-width:860px){.версия{display:grid;grid-template-columns:2fr 3fr}.версия>img{aspect-ratio:auto;height:100%;min-height:300px}.главное{grid-template-columns:1fr 1fr}}
+.лента-кадров video{width:100%;border-radius:10px}#кадры-версии figure{flex-basis:min(440px,86%)}#кадры-версии img{max-height:260px;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.первый canvas{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -127,14 +128,14 @@ footer{max-width:960px;margin:0 auto;padding:56px 18px 40px;color:var(--тихо
 </header>
 <nav><a href="#версии">Что нового</a><a href="#мир">Мир</a><a href="#механики">Что можно делать</a><a href="#карта">Карта</a><a href="#планы">Впереди</a><a href="#подписка">Следить</a></nav>
 <main>
-<section id="версии"><h2>Что нового</h2><p class="тихо">Выберите версию и посмотрите, что в ней появилось.</p><div class="вкладки" id="номера"></div><article class="карта версия" id="версия" aria-live="polite"></article><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Дневник разработки с самого начала</a></p></section>
+<section id="версии"><h2>Что нового</h2><p class="тихо">Выберите версию и посмотрите, что в ней появилось.</p><div class="вкладки" id="номера"></div><article class="карта версия" id="версия" aria-live="polite"></article><p class="тихо" id="листай">Кадры этой версии: листайте вбок, нажмите, чтобы увеличить.</p><div class="лента-кадров" id="кадры-версии"></div><p><a href="https://github.com/kenory8/kinless/blob/main/дневник/README.md">Дневник разработки с самого начала</a></p></section>
 <section id="мир"><h2>Мир</h2><p class="вступ" id="вступ"></p><div id="миры"></div></section>
 <section id="механики"><h2>Что можно делать</h2><p class="тихо">Выберите раздел. «Подробнее» на карточке расскажет, как это попробовать.</p><div class="вкладки" id="разделы"></div><div id="карты"></div><p class="тихо" id="счёт"></p><h3 class="над">Куда можно вырасти</h3><ol class="лестница" id="ступени"></ol><p class="тихо">Это весь задуманный путь. В игре пока первые ступени.</p></section>
 <section id="карта"><h2>Карта деревни</h2><p class="тихо" id="карта-пояснение"></p><p class="тихо">Нажмите на номер. На телефоне карту можно двигать пальцем и увеличивать щипком.</p><button type="button" class="слой" id="слой" aria-pressed="false">Показать, где что происходит</button><div class="карта-место" id="место" aria-live="polite">Выберите номер на карте.</div><div class="карта-окно"><div class="карта-холст" id="холст"></div></div></section>
 <section id="год"><h2>Одна площадь, четыре поры</h2><div class="кнопки-года" id="года"></div><img class="большой" id="годкадр" alt=""></section>
 <section><h2>Атмосфера</h2><p class="тихо">Листайте вбок.</p><div class="лента-кадров" id="атмосфера"></div></section>
 <section><h2>Как менялась игра</h2><div class="ряд" id="путь"></div><p class="тихо">Дома: потяните черту.</p><div class="ряд" id="шторки"></div></section>
-<section id="планы"><h2>Что впереди</h2><p class="тихо">Замыслы без сроков, они могут меняться.</p><div class="ряд" id="планы-список"></div></section>
+<section id="планы"><h2>Что впереди</h2><p class="тихо">Замыслы без сроков и обещаний, они могут меняться.</p><div class="ряд" id="дальше"></div><h3 class="над">Другие замыслы</h3><div class="ряд" id="планы-список"></div></section>
 <section><h2>Выбирайте</h2><div class="выбор" id="выбор"></div></section>
 <section id="подписка"><h2>Следить за игрой</h2><p id="кнопки"></p><p class="тихо">«Следить на GitHub» требует бесплатной учётной записи. Лента изменений открывается программой для чтения RSS без регистрации.</p></section>
 </main>
@@ -147,7 +148,7 @@ const в=(к,...д)=>(к.append(...д),к), по=id=>document.getElementById(id)
 const кадр=(ф,alt)=>{const i=э('img');i.loading='lazy';i.src=М+ф;i.alt=alt;return i};
 const метка=м=>э('span','метка '+м,имена[м]);
 по('фраза').textContent=Д.фраза;
-const с=Д.счёт, свежая=Д.версии.find(v=>v.вышла), скоро=Д.версии.find(v=>!v.вышла);
+const с=Д.счёт, свежая=Д.версии.find(v=>v.вышла), скоро=[...Д.версии].reverse().find(v=>!v.вышла);
 по('счёт').textContent=`Проверено и работает ${с.проверено} из ${с.всего} задуманных механик деревни. ${с.пояснение}`;
 в(по('свежее'),э('span',null,`Свежая версия: ${свежая.номер} «${свежая.имя}», ${свежая.дата}.`),э('span',null,скоро?` Скоро: ${скоро.номер} «${скоро.имя}».`:''));
 // что посетитель уже видел: отмечаем точкой то, что появилось с прошлого захода
@@ -155,12 +156,17 @@ let видел=null;try{видел=JSON.parse(localStorage.getItem('kinless-ве
 function версия(v){по('номера').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.н===v.номер));
   const о=по('версия');о.textContent='';const т=э('div'),сп=э('ul','главное');
   for(const [имя,текст] of v.главное)сп.append(в(э('li'),э('b',null,имя),э('span',null,текст)));
-  т.append(метка(v.вышла?'есть':'проверяем'),э('h3',null,v.номер+' «'+v.имя+'»'+(v.дата?' · '+v.дата:'')),э('p',null,v.коротко),сп);
-  if(!v.вышла)т.append(э('p','тихо','Версия ещё собирается, что-то может измениться.'));
+  т.append(v.вышла?метка('есть'):э('span','метка проверяем',v.состояние||'скоро'),э('h3',null,v.номер+' «'+v.имя+'»'+(v.дата?' · '+v.дата:'')),э('p',null,v.коротко),сп);
+  if(!v.вышла)т.append(э('p','тихо',v.состояние?'Ещё делается. Проверяла только программа, живой игрок не пробовал.':'Версия ещё не вышла, что-то может измениться.'));
   if(v.карточки.length){const р=э('div','ссылки');р.append(э('span','тихо','Подробнее:'));for(const имя of v.карточки){const b=э('button',null,имя);b.type='button';b.onclick=()=>открыть_карточку(имя);р.append(b)}т.append(р)}
   if(v.ещё.length){const u=э('ul');v.ещё.forEach(t=>u.append(э('li',null,t)));т.append(в(э('details'),э('summary',null,'Всё остальное в этой версии'),u))}
-  о.append(кадр(v.картинка,v.номер+' «'+v.имя+'»'),т)}
-for(const v of Д.версии){const b=э('button',null,v.номер);b.type='button';b.dataset.н=v.номер;b.append(э('small',null,!v.вышла?'скоро':v===свежая?'свежая':v.имя));
+  о.append(кадр(v.картинка,v.номер+' «'+v.имя+'»'),т);
+  const л=по('кадры-версии');л.textContent='';л.scrollLeft=0;
+  for(const к of v.кадры||[]){let м;if(к.файл.endsWith('.mp4')){м=э('video');м.controls=м.loop=м.muted=м.playsInline=true;м.preload='none';м.poster=М+к.постер;м.src=М+к.файл;м.setAttribute('aria-label',к.подпись)}
+    else{м=э('a');м.href=М+к.файл;м.target='_blank';м.rel='noopener';м.append(кадр(к.файл,к.подпись))}
+    л.append(в(э('figure'),м,э('figcaption','тихо',к.подпись)))}
+  л.hidden=по('листай').hidden=!(v.кадры||[]).length}
+for(const v of Д.версии){const b=э('button',null,v.номер);b.type='button';b.dataset.н=v.номер;b.append(э('small',null,!v.вышла?v.состояние||'скоро':v===свежая?'свежая':v.имя));
   if(видел&&!видел.includes(v.номер+v.вышла))b.append(э('i','точка'));b.onclick=()=>версия(v);по('номера').append(b)}
 версия(свежая);
 for(const п of Д.былоСтало){const ш=э('div','шторка'),а=кадр(п.стало,п.подпись+', стало'),б=кадр(п.было,п.подпись+', было');б.className='сверху';
@@ -209,6 +215,7 @@ for(const x of Д.механики){
 for(const x of Д.атмосфера)по('атмосфера').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));
 for(const x of Д.путь)по('путь').append(в(э('figure'),кадр(x.картинка,x.подпись),э('figcaption','тихо',x.подпись)));
 for(const т of Д.ступени)по('ступени').append(э('li',null,т));
+for(const [н,з,т] of Д.дальше)в(по('дальше'),в(э('div','карта'),в(э('div'),метка('думаем'),э('h3',null,н+' «'+з+'»'),э('p',null,т))));
 for(const [з,т] of Д.планы)в(по('планы-список'),в(э('div','карта'),в(э('div'),метка('думаем'),э('h3',null,з),э('p',null,т))));
 const г=Д.голосование, o=э('ol'); г.варианты.forEach(t=>o.append(э('li',null,t)));
 const ссылка=(т,h,кл)=>{const a=э('a','кнопка '+(кл||''),т);a.href=h;return a};
